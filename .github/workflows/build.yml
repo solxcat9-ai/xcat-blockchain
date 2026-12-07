@@ -1,0 +1,22 @@
+
+name: XCAT Network Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show build environment
+        run: |
+          echo "XCAT Network build environment"
+          uname -a
+          rustc --version || true
+          cargo --version || true
